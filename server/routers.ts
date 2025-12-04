@@ -5,6 +5,8 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { invokeLLM } from "./_core/llm";
 import * as db from "./db";
+import * as spotifyService from "./services/spotify";
+import * as youtubeService from "./services/youtube";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -260,6 +262,41 @@ Be concise, actionable, and data-driven in your responses. Use music industry te
       .mutation(async ({ input }) => {
         const { id, ...data } = input;
         return db.updateCampaign(id, data);
+      }),
+  }),
+
+  // ============================================
+  // SPOTIFY API
+  // ============================================
+  spotify: router({
+    artistProfile: protectedProcedure.query(async () => {
+      return spotifyService.getArtistDashboardStats();
+    }),
+    topTracks: protectedProcedure.query(async () => {
+      const data = await spotifyService.getArtistTopTracks();
+      return data.tracks;
+    }),
+    albums: protectedProcedure.query(async () => {
+      const data = await spotifyService.getArtistAlbums();
+      return data.items;
+    }),
+    relatedArtists: protectedProcedure.query(async () => {
+      const data = await spotifyService.getRelatedArtists();
+      return data.artists;
+    }),
+  }),
+
+  // ============================================
+  // YOUTUBE API
+  // ============================================
+  youtube: router({
+    channels: protectedProcedure.query(async () => {
+      return youtubeService.getBrziChannelStats();
+    }),
+    searchVideos: protectedProcedure
+      .input(z.object({ query: z.string(), channelId: z.string().optional() }))
+      .query(async ({ input }) => {
+        return youtubeService.searchVideos(input.query, input.channelId);
       }),
   }),
 

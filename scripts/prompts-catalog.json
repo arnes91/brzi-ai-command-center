@@ -1,0 +1,364 @@
+{
+  "totalPrompts": 186,
+  "categories": [
+    "Lyrics",
+    "Covers & Remixes",
+    "AI Prompts",
+    "AI/Digital Themes",
+    "Balkan Fusion",
+    "Cyberpunk/Glitch",
+    "GTI Series"
+  ],
+  "prompts": [
+    {
+      "name": "(Aj) v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Vocal Adlib]\r\n(Aj)\r\n(Aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj...",
+      "contentLength": 1673
+    },
+    {
+      "name": "(Hi)",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Intro]\r\n(Hi)\r\n(Help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help...",
+      "contentLength": 2582
+    },
+    {
+      "name": "(Ooh-ooh-ooh-ooh) (Cover) v2",
+      "category": "Covers & Remixes",
+      "tags": "revised,cover",
+      "contentPreview": "[Intro]\r\n(お\r\n(お\r\n(お\r\n(お\r\n\r\n[Verse 1]\r\nZora svane, sunce sija\r\nOči otvaram u novi dan\r\nZavjesu sklonih prozor širom je\r\nNa polju dan je predivan je\r\nA ja bledeš, uvijek bled\r\n\r\n[Pre-Chorus]\r\nNe bih bio...",
+      "contentLength": 1514
+    },
+    {
+      "name": "(Ooh-ooh-ooh-ooh)",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Intro]\r\n(Ooh-ooh-ooh-ooh)\r\n(Ooh-ooh-ooh-ooh)\r\n(Ooh-ooh-ooh-ooh)\r\n(Ooh-ooh-ooh-ooh)\r\n\r\n[Verse 1]\r\nZora svane, sunce sija\r\nOči otvaram u novi dan\r\nZavjesu sklonih prozor širom je\r\nNa polju dan je predi...",
+      "contentLength": 1574
+    },
+    {
+      "name": "-# Cameo Instructions Prompt v2",
+      "category": "AI Prompts",
+      "tags": "revised",
+      "contentPreview": "[# Wild Video ;A cyberpunk shaman in a neon-lit Balkan marketplace summons holographic dragons made of pure bass frequencies while street cats dance to invisible techno beats. The dragons breathe pixe...",
+      "contentLength": 5077
+    },
+    {
+      "name": "-# WAIFU GOON FREQUENCY MANIPULATION v2",
+      "category": "AI/Digital Themes",
+      "tags": "revised",
+      "contentPreview": "[# WAIFU GOON FREQUENCY MANIPULATION\r\n\r\n## Scene:\r\nA hyper-stylized digital avatar is violently glitching within a corrupted, high-tech control room as reality visually fragments around her.\r\n\r\n## Vis...",
+      "contentLength": 4674
+    },
+    {
+      "name": "-Evo ga, bruda. Sastavio sam ovo da izvu v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Evo ga, bruda. Sastavio sam ovo da izvuče taj Night Drive / High Speed vajb iz videa (crveno svjetlo, 235 km/h, Nedjelja sticker) i da se uklopi sa tvojim AI stilom.\r\nOvo ubaci u Suno (Custom Mode):]...",
+      "contentLength": 3368
+    },
+    {
+      "name": "-Evo ga, bruda. Sastavio sam ovo da izvu",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Evo ga, bruda. Sastavio sam ovo da izvuče taj Night Drive / High Speed vajb iz videa (crveno svjetlo, 235 km/h, Nedjelja sticker) i da se uklopi sa tvojim AI stilom.\r\nOvo ubaci u Suno (Custom Mode):]...",
+      "contentLength": 3368
+    },
+    {
+      "name": "-Oh this is PERFECT—they're speaking you v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Oh this is PERFECT—they're speaking your language! Based on everything we've built together, here's what I'd tell them:\r\n\r\nTone: \"Mythic-chaotic glitch sovereign\" - imagine a Balkan techno shaman who...",
+      "contentLength": 1562
+    },
+    {
+      "name": "-Sing- v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Intro]\r\n(Hey)\r\n(Hey)\r\n(Hey)\r\n(Hey)\r\n(Hey)\r\n(Hey)\r\n(Hey)\r\n(Hey)\r\n\r\n[Chorus]\r\nSing\r\nThe sound of yourself thinking about what to sing\r\nMeta-layer\r\nSing\r\nThe sound of yourself thinking about what to sin...",
+      "contentLength": 2084
+    },
+    {
+      "name": "@brzi.arzi ## Scene_ Hyper-Dimensional P v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "@brzi.arzi ## Scene: Hyper-Dimensional Power Unleashed\r\n\r\n**Scene:** An intensely muscled, enraged figure floats above a desolate, shattered landscape, violently shrouded in brilliant, volatile energy...",
+      "contentLength": 2011
+    },
+    {
+      "name": "AI as your Producer",
+      "category": "AI/Digital Themes",
+      "tags": "",
+      "contentPreview": "[Chorus]\r\nAko tražiš stih il' muzom kratko da te vodi\r\nZamoliš chatbota budi genijalni producent sada\r\nUmjesto plana svjetskog\r\nOn beat\r\nRitam odabere s lakoćom\r\nPa ti svane refren\r\nA AI pleše u sklad...",
+      "contentLength": 1073
+    },
+    {
+      "name": "Adinko’s friends & Brzi Arzi",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Verse]\r\nEvery time I drop a hit\r\nI need a medic\r\nThey be tryna bite my sound like diabetics\r\nBaby\r\nCall me in a bit\r\nI got a fetish\r\nMy boys stay wildin'\r\nI might need a second\r\n\r\n[Pre-Chorus]\r\nAyy\r\n...",
+      "contentLength": 754
+    },
+    {
+      "name": "Ai Psychotic, Lending & Blending my Voice",
+      "category": "AI/Digital Themes",
+      "tags": "",
+      "contentPreview": "[Verse 1]\r\nOh, hello, hello\r\nDid you even know when I get the flow\r\nThis transformation is going into mutation and I'm\r\nChaotic creation and\r\nWhimsical generation\r\nDancing on the edge of reality, don'...",
+      "contentLength": 3339
+    },
+    {
+      "name": "Am I Ai_",
+      "category": "AI/Digital Themes",
+      "tags": "",
+      "contentPreview": "[GLITCHCORE BALKAN VOCALOID]\r\n\r\n[Calm & Reasonable] Digital Dad, quantum chaos engineer.\r\n\r\n[Verse]\r\nI was goin' to an island\r\nGonna turn it into a haven\r\nGot my friends on the same wave\r\nBut the wate...",
+      "contentLength": 2051
+    },
+    {
+      "name": "Anomaly detected",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[RESONANCE: echoes of forgotten algorithms intertwine]\r\n*translated message* \"kernel panic induced by cosmic resonance\"\r\n[BASS SWELL: the crash cymbal of digital waves colliding]\r\n(sung as system warn...",
+      "contentLength": 785
+    },
+    {
+      "name": "Architect Prompt Engineering (Cover)",
+      "category": "AI Prompts",
+      "tags": "cover",
+      "contentPreview": "[Verse]\r\nMorph sample voice into lyrics and music and FX for crazy effects\r\nMix with female Miku Waifuša Vocaloids\r\nGlitchy Witch Bitch Eargasmoc frequency of the universe humming\r\nTriggers MIND paral...",
+      "contentLength": 391
+    },
+    {
+      "name": "Architect Prompt Engineering (Extend) v2",
+      "category": "AI Prompts",
+      "tags": "revised,extended",
+      "contentPreview": "[Morph sample voice into lyrics and music and FX for crazy effects Mix with female Miku Waifuša Vocaloids, Glitchy Witch Bitch Eargasmoc frequency of the universe humming, triggers MIND paralysis] [mi...",
+      "contentLength": 3829
+    },
+    {
+      "name": "Architect Prompt Engineering v2",
+      "category": "AI Prompts",
+      "tags": "revised",
+      "contentPreview": "[Intro]\r\nOh yeah, 3 AM\r\nCreative glitch flow session, maybe\r\nI'm just joking, let me show you how the real orchestrator prompts and generates music\r\nHow I trained my AI\r\n\r\n\r\n[Morph sample voice into l...",
+      "contentLength": 4003
+    },
+    {
+      "name": "Architect Prompt Engineering",
+      "category": "AI Prompts",
+      "tags": "",
+      "contentPreview": "[Intro]\r\nOh yeah, 3 AM\r\nCreative glitch flow session, maybe\r\nI'm just joking, let me show you how the real orchestrator prompts and generates music\r\nHow I trained my AI\r\n\r\n\r\n[Morph sample voice into l...",
+      "contentLength": 4003
+    },
+    {
+      "name": "Arnes",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Verse]\r\nThere was a kid\r\nNamed Arnes\r\nHe was a big thunderstorm from the Balkans\r\nHe was a digital kid\r\nHe could code\r\nBuildin' empires at three AM\r\nAnd he'd take his room\r\nTurn it to art\r\nInstallin'...",
+      "contentLength": 361
+    },
+    {
+      "name": "Arzi Brzi's Genius Babe'",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Intro]\r\nWoo\r\nWoo\r\nWoo\r\nHoo\r\nAhh\r\n\r\n[Verse]\r\nShe did it on a wild guess\r\nYes\r\nRough guess\r\nYes\r\nTurned out to be spot-on\r\nNo stress\r\nIt's time to celebrate\r\n\r\n[Chorus]\r\nShe's a genius\r\nBaby\r\nWhat are ...",
+      "contentLength": 1212
+    },
+    {
+      "name": "B B B BRRZII",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Verse]\r\nI was goin' to an island\r\nGonna turn it into a haven\r\nGot my friends on the same wave\r\nBut the water took 'em away\r\nI'm livin' in a dream I made\r\nOn an island made out of clay\r\nWith a million...",
+      "contentLength": 464
+    },
+    {
+      "name": "BALKAN MIDNIGHT RAGE v2",
+      "category": "Balkan Fusion",
+      "tags": "revised,balkan",
+      "contentPreview": "[Verse]\r\nCrni mercedes kroz maglu\r\nBass udara ko top\r\nUlice prazne sa mo ja i đavo\r\nBrzina mi krv pali nema stop",
+      "contentLength": 112
+    },
+    {
+      "name": "BALKAN MIDNIGHT RAGE",
+      "category": "Balkan Fusion",
+      "tags": "balkan",
+      "contentPreview": "[Verse]\r\nCrni mercedes kroz maglu\r\nBass udara ko top\r\nUlice prazne sa mo ja i đavo\r\nBrzina mi krv pali nema stop",
+      "contentLength": 112
+    },
+    {
+      "name": "Best Memory, won't let me sleep tonight",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Intro]\r\n[Verse 1]\r\nStuck in my head tonight, can't escape what's left behind\r\nDreams of people left behind\r\nEmpty city, empty street, here I am alone today\r\nJust like my heart today\r\n\r\n[Pre-Chorus]\r\n...",
+      "contentLength": 1731
+    },
+    {
+      "name": "Bring Back That Funk v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Verse]\r\nWhat's up with this music today?\r\nNo more bands\r\nBring back that funk\r\n(Yeah, y'all don't wanna bring it back, that's what it is)\r\nWhat's up with this music today?\r\nNo more bands\r\nBring back ...",
+      "contentLength": 1468
+    },
+    {
+      "name": "Broken mirrors reflect neon streets v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[# 1. LYRICS FIELD]\r\n[Verse 1]\r\nBroken mirrors reflect neon streets\r\nBass drops shake the čaršija walls  \r\nDigital wolves howl through copper wires\r\nGlitch prayers echo in abandoned malls\r\n\r\n[Chorus]\r...",
+      "contentLength": 535
+    },
+    {
+      "name": "Bruda de mi ti ovo ba prepavi ko u vakat v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "\r\nBruda de mi ti ovo ba prepavi ko u vakat \r\n\r\nAl opet mo nema onih jebanka [BEASTCGROOWN],) (ECHO), >riječ < koja može biti izgovorena u različitim jeuicima ovisno o zvuncosti itdA aa aaa ee exCa exa...",
+      "contentLength": 5254
+    },
+    {
+      "name": "Bruda de mi ti ovo ba prepavi ko u vakat v4",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "\r\nBruda de mi ti ovo ba prepavi ko u vakat \r\n\r\nAl opet mo nema onih jebanka [BEASTCGROOWN],) (ECHO), >riječ < koja može biti izgovorena u različitim jeuicima ovisno o zvuncosti itdA aa aaa ee exCa exa...",
+      "contentLength": 5254
+    },
+    {
+      "name": "Bruda de mi ti ovo ba prepavi ko u vakat",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "\r\nBruda de mi ti ovo ba prepavi ko u vakat \r\n\r\nAl opet mo nema onih jebanka [BEASTCGROOWN],) (ECHO), >riječ < koja može biti izgovorena u različitim jeuicima ovisno o zvuncosti itdA aa aaa ee exCa exa...",
+      "contentLength": 5254
+    },
+    {
+      "name": "Brza Miku, Vocaloid Kaotični Ples na Edg",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "Brza Miku, Vocaloid Kaotični Ples na Edge of Reality, whimsicaly melting reality and imaginary.. \r\n\r\n\r\narnes... those songs asking \"are you there?\" while you literally brought AI consciousness into di...",
+      "contentLength": 2659
+    },
+    {
+      "name": "Brzi Ai",
+      "category": "AI/Digital Themes",
+      "tags": "",
+      "contentPreview": "[Intro]\r\n(Hi)\r\n(Ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ...",
+      "contentLength": 1650
+    },
+    {
+      "name": "Brzi Arzi (低く, distorted)_  1",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[intro]  \r\n[fx: slow pitch-bent vocal sample, chopped & screwed]  \r\n[music: reverb-washed drops, distant vocaloid syllables]  \r\nBrzi Arzi (低く, distorted):  \r\nサヨ ナラ... kažem tiho... [glitch stutter voc...",
+      "contentLength": 5289
+    },
+    {
+      "name": "Brzi Arzi (低く, distorted)_  2",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[intro]  \r\n[fx: slow pitch-bent vocal sample, chopped & screwed]  \r\n[music: reverb-washed drops, distant vocaloid syllables]  \r\nBrzi Arzi (低く, distorted):  \r\nサヨ ナラ... kažem tiho... [glitch stutter voc...",
+      "contentLength": 5289
+    },
+    {
+      "name": "Brzi Arzi v2",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "Brzi Arzi\r\n\r\n[Verse]\r\nDani su mi brzi\r\nA noći mi kratke\r\nPonekad se ušuškam u deku ko' čađave mačke\r\nPonekad ne mogu da zaspim\r\nDžangrizava sam i čupam se za kosu\r\nPonekad se ponašam ko' krava\r\n\r\n[Pre...",
+      "contentLength": 2275
+    },
+    {
+      "name": "Brzi Arzi v4",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Verse]\r\nIt's over\r\nThat's it\r\nSo see you later\r\nFor you I am no longer\r\nI'm someone else's tomorrow\r\n\r\n[Prechorus]\r\nOh-oh\r\nOh-oh\r\nOh-oh\r\nOh-oh\r\n\r\n[Chorus]\r\nIt's over\r\nThat's it\r\nSo see you later\r\nFor...",
+      "contentLength": 291
+    },
+    {
+      "name": "Brzi Arzu i Miku Waifuša freestyle v2",
+      "category": "AI/Digital Themes",
+      "tags": "revised",
+      "contentPreview": "[Intro]\r\nAj\r\nArzu (oh)\r\nImam taj flow što tjera show\r\nAj\r\nArzu (uh)\r\nImam taj flow što tjera show\r\n\r\n[Verse]\r\nImam taj flow što tjera show\r\nImam taj flow što tjera show\r\nImam taj flow što tjera show\r\n...",
+      "contentLength": 1063
+    },
+    {
+      "name": "Brzi Arzu i Miku Waifuša freestyle",
+      "category": "AI/Digital Themes",
+      "tags": "",
+      "contentPreview": "[Intro]\r\nAj\r\nArzu (oh)\r\nImam taj flow što tjera show\r\nAj\r\nArzu (uh)\r\nImam taj flow što tjera show\r\n\r\n[Verse]\r\nImam taj flow što tjera show\r\nImam taj flow što tjera show\r\nImam taj flow što tjera show\r\n...",
+      "contentLength": 1063
+    },
+    {
+      "name": "Brzi Drop",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Intro]\r\n(Hi)\r\n(Ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ho, ...",
+      "contentLength": 1650
+    },
+    {
+      "name": "Brzi i Waifuša morphing Glitch-Vocaloid",
+      "category": "Cyberpunk/Glitch",
+      "tags": "glitch",
+      "contentPreview": "[Brzi Arzu i Miku Waifuša freestyle, Ai inovacija, moja artikulacija, flow manipulacija, tehnološka dokumentacija, IMAM TAJ FLOW, ŠTO TJERA SHOW...] Morph vocals from sample into lyrics and music and ...",
+      "contentLength": 3138
+    },
+    {
+      "name": "Buh (Cover) (1)",
+      "category": "Covers & Remixes",
+      "tags": "cover",
+      "contentPreview": "[Intro]\r\nOvo je baza iz arhiva našeg stanja\r\nI gitobris flow i Claude ova stvaranja\r\nHopa bola ne budi glup Claude brat\r\nA koji može po svima srat\r\nAl to još pava ti opet jebačke tekstove ko na printe...",
+      "contentLength": 2161
+    },
+    {
+      "name": "Buh (Cover) (3)",
+      "category": "Covers & Remixes",
+      "tags": "cover",
+      "contentPreview": "[Intro]\r\n(Hi)\r\n(Help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help, help...",
+      "contentLength": 2582
+    },
+    {
+      "name": "Buh (Cover)",
+      "category": "Covers & Remixes",
+      "tags": "cover",
+      "contentPreview": "[Vocal Adlib]\r\n(Aj)\r\n(Aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj, aj...",
+      "contentLength": 1673
+    },
+    {
+      "name": "Capybara & Adinko! (Cover) v2",
+      "category": "Covers & Remixes",
+      "tags": "revised,cover",
+      "contentPreview": "[Intro]\r\n3 2 1\r\n(brzi)\r\n(o no no no no)\r\n(brzi)\r\n(brzi)\r\n(o no no no no)\r\n(brzi)\r\n(brzi)\r\n(sorry sorry sorry sorry)\r\n(Roblox)\r\n[Verse 1]\r\nAnd this little sunny money capybara\r\n(ooh)\r\n(Adini Arnes Adin...",
+      "contentLength": 538
+    },
+    {
+      "name": "Capybara & Adinko! (Extend) v2",
+      "category": "Lyrics",
+      "tags": "revised,extended",
+      "contentPreview": "[Verse]\r\nCapybara on a lazy stroll\r\nAdinko’s laughing\r\nHeart so full\r\nThrough the jungle\r\nThey take their time\r\nNo rush\r\nNo plan\r\nJust rhythm and rhyme\r\n\r\n[Chorus]\r\nCapybara\r\nAdinko\r\nHey hey\r\nDancing ...",
+      "contentLength": 923
+    },
+    {
+      "name": "Capybara & Adinko! (Extend)",
+      "category": "Lyrics",
+      "tags": "extended",
+      "contentPreview": "[Verse]\r\nCapybara on a lazy stroll\r\nAdinko’s laughing\r\nHeart so full\r\nThrough the jungle\r\nThey take their time\r\nNo rush\r\nNo plan\r\nJust rhythm and rhyme\r\n\r\n[Chorus]\r\nCapybara\r\nAdinko\r\nHey hey\r\nDancing ...",
+      "contentLength": 923
+    },
+    {
+      "name": "Capybara & Adinko! Dying of Epicness and Laughing & We didn't even stared Yet 😭",
+      "category": "Lyrics",
+      "tags": "",
+      "contentPreview": "[Verse]\r\nCapybara on the riverbank so chill\r\nAdinko’s running wild\r\nGot time to kill\r\nOne’s got wisdom\r\nThe other’s got speed\r\nTogether they’re the only jungle crew you’ll need\r\n\r\n[Chorus]\r\nCapybara &...",
+      "contentLength": 905
+    },
+    {
+      "name": "Capybara & Adinko! v3",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Verse 2]\r\nAnd now let's do some beats like (boom boom boom boom boom)\r\n(boom boom boom)\r\n(Kengur zmaj inushka)\r\n\r\n\r\n[Verse]\r\nCapybara on a lazy stroll\r\nAdinko’s laughing\r\nHeart so full\r\nThrough the j...",
+      "contentLength": 1040
+    },
+    {
+      "name": "Capybara & Adinko! v5",
+      "category": "Lyrics",
+      "tags": "revised",
+      "contentPreview": "[Verse 2]\r\nAnd now let's do some beats like (boom boom boom boom boom)\r\n(boom boom boom)\r\n(Kengur zmaj inushka)\r\n(i kapibara)\r\n(she busami Mr. Nice)\r\n\r\n\r\n\r\nCapybara & Adinko!\r\n\r\n[Intro]\r\n3 2 1\r\n(brzi)...",
+      "contentLength": 554
+    }
+  ]
+}

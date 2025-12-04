@@ -40,9 +40,21 @@
 - [x] Mobile-friendly design
 
 ## Future Enhancements
-- [ ] Spotify API integration for real-time data
-- [ ] YouTube API integration
+- [x] Spotify API integration for real-time data
+- [x] YouTube API integration
 - [ ] NotebookLM-style document analysis
 - [ ] Content calendar with scheduling
 - [ ] Export reports to PDF
 - [ ] Team collaboration features
+
+## Personalization & API Integration (New)
+- [x] Analyze BrziMasterProfile document for personalization data
+- [x] Extract and import prompts/lyrics from archive (186 prompts imported)
+- [x] Set up Spotify API credentials and integration
+- [x] Set up YouTube Analytics API integration
+- [x] Fetch real Spotify artist data (streams, tracks, followers)
+- [x] Fetch YouTube channel analytics (@brziarzi, @brziai)
+- [x] Pre-populate tracks database with real releases (8 tracks seeded)
+- [x] Import prompts library from user's archive
+- [x] Customize branding (logo, colors, profile)
+- [ ] Add social media links and profiles
