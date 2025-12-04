@@ -21,15 +21,32 @@ import {
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Users } from "lucide-react";
+import { 
+  LayoutDashboard, 
+  LogOut, 
+  PanelLeft, 
+  Music, 
+  MessageSquare, 
+  CheckSquare, 
+  Target, 
+  DollarSign, 
+  Code,
+  TrendingUp
+} from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
 const menuItems = [
-  { icon: LayoutDashboard, label: "Page 1", path: "/" },
-  { icon: Users, label: "Page 2", path: "/some-path" },
+  { icon: LayoutDashboard, label: "Dashboard", path: "/" },
+  { icon: MessageSquare, label: "AI Manager", path: "/ai-manager" },
+  { icon: Music, label: "Releases", path: "/releases" },
+  { icon: CheckSquare, label: "Tasks", path: "/tasks" },
+  { icon: Target, label: "Marketing", path: "/marketing" },
+  { icon: DollarSign, label: "Revenue", path: "/revenue" },
+  { icon: Code, label: "Prompts", path: "/prompts" },
+  { icon: TrendingUp, label: "Trends", path: "/trends" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
@@ -170,8 +187,8 @@ function DashboardLayoutContent({
               </button>
               {!isCollapsed ? (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-semibold tracking-tight truncate">
-                    Navigation
+                  <span className="font-semibold tracking-tight truncate text-primary">
+                    Brzi AI
                   </span>
                 </div>
               ) : null}
