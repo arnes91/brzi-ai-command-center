@@ -58,3 +58,10 @@
 - [x] Import prompts library from user's archive
 - [x] Customize branding (logo, colors, profile)
 - [ ] Add social media links and profiles
+
+## Portfolio & Access Control Update
+- [x] Create public Portfolio page from HTML template
+- [x] Implement owner-only access control (arnes.osmic@gmail.com)
+- [x] Hide analytics/dashboard for non-authenticated users
+- [x] Update routing to show Portfolio as public landing page
+- [x] Test access control with different user states
