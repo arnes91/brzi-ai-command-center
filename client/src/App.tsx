@@ -15,6 +15,8 @@ import Revenue from "./pages/Revenue";
 import Prompts from "./pages/Prompts";
 import Trends from "./pages/Trends";
 import Portfolio from "./pages/Portfolio";
+import DataImport from "./pages/DataImport";
+import EarningsExplorer from "./pages/EarningsExplorer";
 
 // Protected dashboard routes - only accessible by owner (arnes.osmic@gmail.com)
 function ProtectedDashboard() {
@@ -30,6 +32,8 @@ function ProtectedDashboard() {
           <Route path="/revenue" component={Revenue} />
           <Route path="/prompts" component={Prompts} />
           <Route path="/trends" component={Trends} />
+          <Route path="/data-import" component={DataImport} />
+          <Route path="/earnings" component={EarningsExplorer} />
           <Route component={NotFound} />
         </Switch>
       </DashboardLayout>
@@ -52,6 +56,8 @@ function Router() {
       <Route path="/revenue" component={ProtectedDashboard} />
       <Route path="/prompts" component={ProtectedDashboard} />
       <Route path="/trends" component={ProtectedDashboard} />
+      <Route path="/data-import" component={ProtectedDashboard} />
+      <Route path="/earnings" component={ProtectedDashboard} />
       
       {/* 404 */}
       <Route path="/404" component={NotFound} />

@@ -15,6 +15,13 @@
       "when": 1764848620737,
       "tag": "0001_purple_doomsday",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1765279352834,
+      "tag": "0002_open_goblin_queen",
+      "breakpoints": true
     }
   ]
 }

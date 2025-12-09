@@ -65,3 +65,22 @@
 - [x] Hide analytics/dashboard for non-authenticated users
 - [x] Update routing to show Portfolio as public landing page
 - [x] Test access control with different user states
+
+## Analytics Import & Export Features
+- [x] Research DistroKid TSV file format
+- [x] Research YouTube Studio export format
+- [x] Research Spotify for Artists export format
+- [x] Create database schema for imported earnings/analytics
+- [x] Build file upload endpoint
+- [x] Create TSV/CSV parser for DistroKid earnings
+- [x] Create parser for YouTube Studio analytics
+- [x] Create parser for Spotify for Artists data
+- [x] Build import UI with file upload and data preview
+- [x] Add data validation before import
+- [x] Implement sorting functionality
+- [x] Implement filtering functionality
+- [x] Add categorization/tagging for earnings
+- [x] Build export to CSV functionality
+- [ ] Build export to Excel functionality (future)
+- [x] Add date range filtering
+- [x] Add platform filtering (Spotify, Apple Music, etc.)

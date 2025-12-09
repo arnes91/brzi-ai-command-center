@@ -1,0 +1,63 @@
+CREATE TABLE `dataImports` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int NOT NULL,
+	`fileName` varchar(255) NOT NULL,
+	`fileUrl` text,
+	`sourceType` varchar(50) NOT NULL,
+	`recordCount` int DEFAULT 0,
+	`totalEarningsCents` int DEFAULT 0,
+	`dateRangeStart` timestamp,
+	`dateRangeEnd` timestamp,
+	`status` varchar(50) DEFAULT 'pending',
+	`errorMessage` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`processedAt` timestamp,
+	CONSTRAINT `dataImports_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `importedAnalytics` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int NOT NULL,
+	`importId` int NOT NULL,
+	`date` timestamp NOT NULL,
+	`source` varchar(50) NOT NULL,
+	`contentTitle` varchar(255),
+	`contentId` varchar(100),
+	`views` int DEFAULT 0,
+	`watchTimeMinutes` int DEFAULT 0,
+	`subscribers` int DEFAULT 0,
+	`likes` int DEFAULT 0,
+	`comments` int DEFAULT 0,
+	`shares` int DEFAULT 0,
+	`impressions` int DEFAULT 0,
+	`ctr` int DEFAULT 0,
+	`estimatedRevenueCents` int DEFAULT 0,
+	`streams` int DEFAULT 0,
+	`listeners` int DEFAULT 0,
+	`saves` int DEFAULT 0,
+	`category` varchar(100),
+	`tags` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `importedAnalytics_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `importedEarnings` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int NOT NULL,
+	`importId` int NOT NULL,
+	`reportingDate` timestamp,
+	`saleMonth` varchar(7),
+	`store` varchar(100),
+	`country` varchar(100),
+	`artist` varchar(255),
+	`title` varchar(255),
+	`isrc` varchar(20),
+	`upc` varchar(20),
+	`quantity` int DEFAULT 0,
+	`earningsCents` int DEFAULT 0,
+	`currency` varchar(10) DEFAULT 'USD',
+	`category` varchar(100),
+	`tags` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `importedEarnings_id` PRIMARY KEY(`id`)
+);

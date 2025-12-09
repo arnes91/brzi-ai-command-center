@@ -152,3 +152,76 @@ export const tasks = mysqlTable("tasks", {
 
 export type Task = typeof tasks.$inferSelect;
 export type InsertTask = typeof tasks.$inferInsert;
+
+// Imported Earnings table - stores earnings from DistroKid, Spotify, etc.
+export const importedEarnings = mysqlTable("importedEarnings", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  importId: int("importId").notNull(), // links to dataImports table
+  reportingDate: timestamp("reportingDate"),
+  saleMonth: varchar("saleMonth", { length: 7 }), // YYYY-MM
+  store: varchar("store", { length: 100 }), // Spotify, Apple Music, Amazon, etc.
+  country: varchar("country", { length: 100 }),
+  artist: varchar("artist", { length: 255 }),
+  title: varchar("title", { length: 255 }),
+  isrc: varchar("isrc", { length: 20 }),
+  upc: varchar("upc", { length: 20 }),
+  quantity: int("quantity").default(0), // streams or downloads
+  earningsCents: int("earningsCents").default(0), // stored in cents for precision
+  currency: varchar("currency", { length: 10 }).default("USD"),
+  category: varchar("category", { length: 100 }), // user-defined category
+  tags: text("tags"), // comma-separated tags
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ImportedEarning = typeof importedEarnings.$inferSelect;
+export type InsertImportedEarning = typeof importedEarnings.$inferInsert;
+
+// Imported Analytics table - stores analytics from YouTube, Spotify for Artists
+export const importedAnalytics = mysqlTable("importedAnalytics", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  importId: int("importId").notNull(),
+  date: timestamp("date").notNull(),
+  source: varchar("source", { length: 50 }).notNull(), // youtube, spotify_artists
+  contentTitle: varchar("contentTitle", { length: 255 }),
+  contentId: varchar("contentId", { length: 100 }), // video ID, track URI, etc.
+  views: int("views").default(0),
+  watchTimeMinutes: int("watchTimeMinutes").default(0),
+  subscribers: int("subscribers").default(0),
+  likes: int("likes").default(0),
+  comments: int("comments").default(0),
+  shares: int("shares").default(0),
+  impressions: int("impressions").default(0),
+  ctr: int("ctr").default(0), // click-through rate * 100 (e.g., 5.5% = 550)
+  estimatedRevenueCents: int("estimatedRevenueCents").default(0),
+  streams: int("streams").default(0), // for Spotify
+  listeners: int("listeners").default(0),
+  saves: int("saves").default(0),
+  category: varchar("category", { length: 100 }),
+  tags: text("tags"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ImportedAnalytic = typeof importedAnalytics.$inferSelect;
+export type InsertImportedAnalytic = typeof importedAnalytics.$inferInsert;
+
+// Data Imports table - tracks import history
+export const dataImports = mysqlTable("dataImports", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  fileName: varchar("fileName", { length: 255 }).notNull(),
+  fileUrl: text("fileUrl"), // S3 URL for original file
+  sourceType: varchar("sourceType", { length: 50 }).notNull(), // distrokid, youtube, spotify_artists
+  recordCount: int("recordCount").default(0),
+  totalEarningsCents: int("totalEarningsCents").default(0),
+  dateRangeStart: timestamp("dateRangeStart"),
+  dateRangeEnd: timestamp("dateRangeEnd"),
+  status: varchar("status", { length: 50 }).default("pending"), // pending, processing, completed, failed
+  errorMessage: text("errorMessage"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  processedAt: timestamp("processedAt"),
+});
+
+export type DataImport = typeof dataImports.$inferSelect;
+export type InsertDataImport = typeof dataImports.$inferInsert;

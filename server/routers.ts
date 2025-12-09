@@ -7,6 +7,8 @@ import { invokeLLM } from "./_core/llm";
 import * as db from "./db";
 import * as spotifyService from "./services/spotify";
 import * as youtubeService from "./services/youtube";
+import * as fileParser from "./services/fileParser";
+import { storagePut } from "./storage";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -334,6 +336,224 @@ Be concise, actionable, and data-driven in your responses. Use music industry te
       .mutation(async ({ input }) => {
         return db.deleteTask(input.id);
       }),
+  }),
+
+  // ============================================
+  // DATA IMPORTS
+  // ============================================
+  dataImports: router({
+    list: protectedProcedure.query(async ({ ctx }) => {
+      return db.getDataImportsByUser(ctx.user.id);
+    }),
+    
+    getById: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return db.getDataImportById(input.id);
+      }),
+    
+    parseFile: protectedProcedure
+      .input(z.object({
+        content: z.string(),
+        fileName: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const parsed = fileParser.parseDelimitedFile(input.content);
+        const sourceType = fileParser.detectSourceType(parsed.headers);
+        return {
+          headers: parsed.headers,
+          rowCount: parsed.rowCount,
+          sourceType,
+          preview: parsed.rows.slice(0, 10), // First 10 rows for preview
+          delimiter: parsed.delimiter,
+        };
+      }),
+    
+    importEarnings: protectedProcedure
+      .input(z.object({
+        content: z.string(),
+        fileName: z.string(),
+        sourceType: z.enum(["distrokid", "spotify_artists", "youtube"]),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const parsed = fileParser.parseDelimitedFile(input.content);
+        
+        // Create import record
+        const importResult = await db.createDataImport({
+          userId: ctx.user.id,
+          fileName: input.fileName,
+          sourceType: input.sourceType,
+          status: "processing",
+          recordCount: parsed.rowCount,
+        });
+        
+        // Get the import ID (MySQL returns insertId)
+        const importId = Number((importResult as any)[0]?.insertId || 1);
+        
+        try {
+          if (input.sourceType === "distrokid") {
+            const earnings = parsed.rows.map(row => {
+              const mapped = fileParser.mapDistroKidRow(row);
+              return {
+                userId: ctx.user.id,
+                importId,
+                reportingDate: mapped.reportingDate,
+                saleMonth: mapped.saleMonth,
+                store: mapped.store,
+                artist: mapped.artist,
+                title: mapped.title,
+                isrc: mapped.isrc,
+                upc: mapped.upc,
+                quantity: mapped.quantity,
+                earningsCents: mapped.earningsCents,
+                country: undefined,
+              };
+            });
+            
+            await db.createImportedEarnings(earnings);
+            
+            const totalEarnings = earnings.reduce((sum, e) => sum + (e.earningsCents || 0), 0);
+            await db.updateDataImport(importId, {
+              status: "completed",
+              totalEarningsCents: totalEarnings,
+              processedAt: new Date(),
+            });
+          } else if (input.sourceType === "youtube" || input.sourceType === "spotify_artists") {
+            const analytics = parsed.rows.map(row => {
+              if (input.sourceType === "youtube") {
+                const mapped = fileParser.mapYouTubeRow(row);
+                return {
+                  userId: ctx.user.id,
+                  importId,
+                  date: mapped.date || new Date(),
+                  source: "youtube",
+                  contentTitle: mapped.contentTitle,
+                  contentId: mapped.contentId,
+                  views: mapped.views,
+                  watchTimeMinutes: mapped.watchTimeMinutes,
+                  subscribers: mapped.subscribers,
+                  likes: mapped.likes,
+                  comments: mapped.comments,
+                  shares: mapped.shares,
+                  impressions: mapped.impressions,
+                  ctr: mapped.ctr,
+                  estimatedRevenueCents: mapped.estimatedRevenueCents,
+                };
+              } else {
+                const mapped = fileParser.mapSpotifyArtistsRow(row);
+                return {
+                  userId: ctx.user.id,
+                  importId,
+                  date: mapped.date || new Date(),
+                  source: "spotify_artists",
+                  contentTitle: mapped.contentTitle,
+                  streams: mapped.streams,
+                  listeners: mapped.listeners,
+                  saves: mapped.saves,
+                };
+              }
+            });
+            
+            await db.createImportedAnalytics(analytics);
+            await db.updateDataImport(importId, {
+              status: "completed",
+              processedAt: new Date(),
+            });
+          }
+          
+          return { success: true, importId, recordCount: parsed.rowCount };
+        } catch (error) {
+          await db.updateDataImport(importId, {
+            status: "failed",
+            errorMessage: String(error),
+          });
+          throw error;
+        }
+      }),
+    
+    deleteImport: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const importData = await db.getDataImportById(input.id);
+        if (!importData) throw new Error("Import not found");
+        
+        if (importData.sourceType === "distrokid") {
+          await db.deleteImportedEarningsByImport(input.id);
+        } else {
+          await db.deleteImportedAnalyticsByImport(input.id);
+        }
+        
+        return { success: true };
+      }),
+  }),
+
+  // ============================================
+  // IMPORTED EARNINGS
+  // ============================================
+  importedEarnings: router({
+    list: protectedProcedure
+      .input(z.object({
+        store: z.string().optional(),
+        startDate: z.date().optional(),
+        endDate: z.date().optional(),
+        search: z.string().optional(),
+        category: z.string().optional(),
+        limit: z.number().optional().default(50),
+        offset: z.number().optional().default(0),
+      }).optional())
+      .query(async ({ ctx, input }) => {
+        return db.getImportedEarningsByUser(ctx.user.id, input);
+      }),
+    
+    summaryByStore: protectedProcedure.query(async ({ ctx }) => {
+      return db.getEarningsSummaryByStore(ctx.user.id);
+    }),
+    
+    summaryByMonth: protectedProcedure.query(async ({ ctx }) => {
+      return db.getEarningsSummaryByMonth(ctx.user.id);
+    }),
+    
+    updateCategory: protectedProcedure
+      .input(z.object({ id: z.number(), category: z.string() }))
+      .mutation(async ({ input }) => {
+        await db.updateEarningCategory(input.id, input.category);
+        return { success: true };
+      }),
+    
+    updateTags: protectedProcedure
+      .input(z.object({ id: z.number(), tags: z.string() }))
+      .mutation(async ({ input }) => {
+        await db.updateEarningTags(input.id, input.tags);
+        return { success: true };
+      }),
+    
+    exportAll: protectedProcedure.query(async ({ ctx }) => {
+      const data = await db.getAllImportedEarningsForExport(ctx.user.id);
+      return data;
+    }),
+  }),
+
+  // ============================================
+  // IMPORTED ANALYTICS
+  // ============================================
+  importedAnalytics: router({
+    list: protectedProcedure
+      .input(z.object({
+        source: z.string().optional(),
+        startDate: z.date().optional(),
+        endDate: z.date().optional(),
+        search: z.string().optional(),
+        limit: z.number().optional().default(50),
+        offset: z.number().optional().default(0),
+      }).optional())
+      .query(async ({ ctx, input }) => {
+        return db.getImportedAnalyticsByUser(ctx.user.id, input);
+      }),
+    
+    exportAll: protectedProcedure.query(async ({ ctx }) => {
+      const data = await db.getAllImportedAnalyticsForExport(ctx.user.id);
+      return data;
+    }),
   }),
 });
 

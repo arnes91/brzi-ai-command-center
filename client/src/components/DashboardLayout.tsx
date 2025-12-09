@@ -31,7 +31,9 @@ import {
   Target, 
   DollarSign, 
   Code,
-  TrendingUp
+  TrendingUp,
+  Upload,
+  PieChart
 } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
@@ -45,6 +47,8 @@ const menuItems = [
   { icon: CheckSquare, label: "Tasks", path: "/tasks" },
   { icon: Target, label: "Marketing", path: "/marketing" },
   { icon: DollarSign, label: "Revenue", path: "/revenue" },
+  { icon: PieChart, label: "Earnings", path: "/earnings" },
+  { icon: Upload, label: "Data Import", path: "/data-import" },
   { icon: Code, label: "Prompts", path: "/prompts" },
   { icon: TrendingUp, label: "Trends", path: "/trends" },
 ];

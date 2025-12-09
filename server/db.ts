@@ -290,3 +290,264 @@ export async function getDashboardStats(userId: number) {
     activeCampaigns,
   };
 }
+
+
+// ============================================
+// DATA IMPORTS QUERIES
+// ============================================
+
+import { 
+  dataImports as dataImportsTable, InsertDataImport,
+  importedEarnings as importedEarningsTable, InsertImportedEarning,
+  importedAnalytics as importedAnalyticsTable, InsertImportedAnalytic
+} from "../drizzle/schema";
+import { desc, and, gte, lte, like, sql } from "drizzle-orm";
+
+export async function getDataImportsByUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(dataImportsTable)
+    .where(eq(dataImportsTable.userId, userId))
+    .orderBy(desc(dataImportsTable.createdAt));
+}
+
+export async function createDataImport(data: InsertDataImport) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(dataImportsTable).values(data);
+  return result;
+}
+
+export async function updateDataImport(id: number, data: Partial<InsertDataImport>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(dataImportsTable).set(data).where(eq(dataImportsTable.id, id));
+}
+
+export async function getDataImportById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(dataImportsTable).where(eq(dataImportsTable.id, id)).limit(1);
+  return result[0] || null;
+}
+
+// ============================================
+// IMPORTED EARNINGS QUERIES
+// ============================================
+
+export async function createImportedEarnings(data: InsertImportedEarning[]) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  if (data.length === 0) return;
+  // Insert in batches of 100 to avoid query size limits
+  const batchSize = 100;
+  for (let i = 0; i < data.length; i += batchSize) {
+    const batch = data.slice(i, i + batchSize);
+    await db.insert(importedEarningsTable).values(batch);
+  }
+}
+
+export async function getImportedEarningsByUser(
+  userId: number,
+  options?: {
+    store?: string;
+    startDate?: Date;
+    endDate?: Date;
+    search?: string;
+    category?: string;
+    limit?: number;
+    offset?: number;
+  }
+) {
+  const db = await getDb();
+  if (!db) return { data: [], total: 0 };
+  
+  const conditions = [eq(importedEarningsTable.userId, userId)];
+  
+  if (options?.store) {
+    conditions.push(eq(importedEarningsTable.store, options.store));
+  }
+  if (options?.startDate) {
+    conditions.push(gte(importedEarningsTable.reportingDate, options.startDate));
+  }
+  if (options?.endDate) {
+    conditions.push(lte(importedEarningsTable.reportingDate, options.endDate));
+  }
+  if (options?.search) {
+    conditions.push(like(importedEarningsTable.title, `%${options.search}%`));
+  }
+  if (options?.category) {
+    conditions.push(eq(importedEarningsTable.category, options.category));
+  }
+  
+  const whereClause = and(...conditions);
+  
+  // Get total count
+  const countResult = await db.select({ count: sql<number>`count(*)` })
+    .from(importedEarningsTable)
+    .where(whereClause);
+  const total = countResult[0]?.count || 0;
+  
+  // Get paginated data
+  let query = db.select().from(importedEarningsTable)
+    .where(whereClause)
+    .orderBy(desc(importedEarningsTable.reportingDate));
+  
+  if (options?.limit) {
+    query = query.limit(options.limit) as typeof query;
+  }
+  if (options?.offset) {
+    query = query.offset(options.offset) as typeof query;
+  }
+  
+  const data = await query;
+  return { data, total };
+}
+
+export async function getEarningsSummaryByStore(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db.select({
+    store: importedEarningsTable.store,
+    totalEarnings: sql<number>`SUM(${importedEarningsTable.earningsCents})`,
+    totalStreams: sql<number>`SUM(${importedEarningsTable.quantity})`,
+    trackCount: sql<number>`COUNT(DISTINCT ${importedEarningsTable.title})`,
+  })
+    .from(importedEarningsTable)
+    .where(eq(importedEarningsTable.userId, userId))
+    .groupBy(importedEarningsTable.store);
+  
+  return result;
+}
+
+export async function getEarningsSummaryByMonth(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db.select({
+    month: importedEarningsTable.saleMonth,
+    totalEarnings: sql<number>`SUM(${importedEarningsTable.earningsCents})`,
+    totalStreams: sql<number>`SUM(${importedEarningsTable.quantity})`,
+  })
+    .from(importedEarningsTable)
+    .where(eq(importedEarningsTable.userId, userId))
+    .groupBy(importedEarningsTable.saleMonth)
+    .orderBy(importedEarningsTable.saleMonth);
+  
+  return result;
+}
+
+export async function updateEarningCategory(id: number, category: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(importedEarningsTable)
+    .set({ category })
+    .where(eq(importedEarningsTable.id, id));
+}
+
+export async function updateEarningTags(id: number, tags: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(importedEarningsTable)
+    .set({ tags })
+    .where(eq(importedEarningsTable.id, id));
+}
+
+export async function deleteImportedEarningsByImport(importId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(importedEarningsTable).where(eq(importedEarningsTable.importId, importId));
+}
+
+// ============================================
+// IMPORTED ANALYTICS QUERIES
+// ============================================
+
+export async function createImportedAnalytics(data: InsertImportedAnalytic[]) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  if (data.length === 0) return;
+  const batchSize = 100;
+  for (let i = 0; i < data.length; i += batchSize) {
+    const batch = data.slice(i, i + batchSize);
+    await db.insert(importedAnalyticsTable).values(batch);
+  }
+}
+
+export async function getImportedAnalyticsByUser(
+  userId: number,
+  options?: {
+    source?: string;
+    startDate?: Date;
+    endDate?: Date;
+    search?: string;
+    limit?: number;
+    offset?: number;
+  }
+) {
+  const db = await getDb();
+  if (!db) return { data: [], total: 0 };
+  
+  const conditions = [eq(importedAnalyticsTable.userId, userId)];
+  
+  if (options?.source) {
+    conditions.push(eq(importedAnalyticsTable.source, options.source));
+  }
+  if (options?.startDate) {
+    conditions.push(gte(importedAnalyticsTable.date, options.startDate));
+  }
+  if (options?.endDate) {
+    conditions.push(lte(importedAnalyticsTable.date, options.endDate));
+  }
+  if (options?.search) {
+    conditions.push(like(importedAnalyticsTable.contentTitle, `%${options.search}%`));
+  }
+  
+  const whereClause = and(...conditions);
+  
+  const countResult = await db.select({ count: sql<number>`count(*)` })
+    .from(importedAnalyticsTable)
+    .where(whereClause);
+  const total = countResult[0]?.count || 0;
+  
+  let query = db.select().from(importedAnalyticsTable)
+    .where(whereClause)
+    .orderBy(desc(importedAnalyticsTable.date));
+  
+  if (options?.limit) {
+    query = query.limit(options.limit) as typeof query;
+  }
+  if (options?.offset) {
+    query = query.offset(options.offset) as typeof query;
+  }
+  
+  const data = await query;
+  return { data, total };
+}
+
+export async function deleteImportedAnalyticsByImport(importId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(importedAnalyticsTable).where(eq(importedAnalyticsTable.importId, importId));
+}
+
+// ============================================
+// EXPORT DATA QUERIES
+// ============================================
+
+export async function getAllImportedEarningsForExport(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(importedEarningsTable)
+    .where(eq(importedEarningsTable.userId, userId))
+    .orderBy(desc(importedEarningsTable.reportingDate));
+}
+
+export async function getAllImportedAnalyticsForExport(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(importedAnalyticsTable)
+    .where(eq(importedAnalyticsTable.userId, userId))
+    .orderBy(desc(importedAnalyticsTable.date));
+}
