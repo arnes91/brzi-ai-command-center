@@ -106,6 +106,17 @@ describe("parseDelimitedFile", () => {
     expect(result.rowCount).toBe(0);
     expect(result.headers.length).toBe(3);
   });
+
+  it("handles empty lines and whitespace lines correctly", () => {
+    const content = "header1,header2\nvalue1,value2\n\n  \nvalue3,value4";
+    const result = parseDelimitedFile(content);
+    expect(result.rowCount).toBe(4);
+    expect(result.rows[1]["header1"]).toBe("");
+    expect(result.rows[1]["header2"]).toBe("");
+    expect(result.rows[2]["header1"]).toBe("");
+    expect(result.rows[2]["header2"]).toBe("");
+    expect(result.rows[3]["header1"]).toBe("value3");
+  });
 });
 
 describe("mapDistroKidRow", () => {

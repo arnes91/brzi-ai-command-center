@@ -37,9 +37,9 @@ export function normalizeLineEndings(content: string): string {
 export function parseDelimitedFile(content: string): ParseResult {
   const normalized = normalizeLineEndings(content);
   const delimiter = detectDelimiter(normalized);
-  const lines = normalized.split("\n").filter(line => line.trim());
-  
-  if (lines.length === 0) {
+  const lines = normalized.split("\n");
+
+  if (lines.length === 0 || (lines.length === 1 && lines[0] === '')) {
     return { headers: [], rows: [], delimiter, rowCount: 0 };
   }
   
